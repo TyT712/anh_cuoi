@@ -1,0 +1,445 @@
+.card-stage {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  max-inline-size: var(--card-max-width);
+  display: grid;
+  place-items: center;
+  padding-block-start: 2.25rem;
+  opacity: 0;
+  transform: translateY(1.5rem) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-stage) var(--ease-paper),
+    transform var(--duration-stage) var(--ease-paper);
+}
+
+.stage[data-stage='opened'] .card-stage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.card-scene {
+  inline-size: 100%;
+  perspective: 1400px;
+}
+
+.card-rotator {
+  display: grid;
+  inline-size: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-flip) var(--ease-flip);
+}
+
+.card-rotator[data-face='back'] {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  position: relative;
+  inline-size: 100%;
+  min-block-size: min(35.5rem, calc(100dvh - 5rem));
+  padding: clamp(1.35rem, 3.8vw, 2rem) clamp(1.2rem, 4vw, 1.9rem);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-warm) 100%);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-paper-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.7rem, 1.8dvh, 1.1rem);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Programmatic focus landing for screen readers should not paint a harsh black box */
+.card-face:focus,
+.card-face:focus-visible {
+  outline: none;
+}
+
+/* Double hairline editorial frame inside the card */
+.card-face::before {
+  content: '';
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px solid var(--color-paper-border);
+  pointer-events: none;
+}
+
+.card-face::after {
+  content: '';
+  position: absolute;
+  inset: 0.8rem;
+  border: 1px solid var(--color-paper-border-soft);
+  pointer-events: none;
+}
+
+.card-face--front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-face--back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.64rem, 0.6rem + 0.2vw, 0.74rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-strong);
+  text-wrap: balance;
+}
+
+/* Front face — Families row */
+.families-grid {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.65rem;
+  padding-inline: 0.25rem;
+}
+
+.families-divider {
+  background-color: var(--color-paper-border);
+  margin-block: 0.2rem;
+}
+
+.family-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.family-block__label {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-strong);
+  margin-block-end: 0.1rem;
+}
+
+.family-block__name {
+  font-family: var(--font-serif);
+  font-size: clamp(0.84rem, 0.76rem + 0.35vw, 0.96rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* Front face — Guest & Invitation copy */
+.invitation-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: 100%;
+  padding-inline: 0.35rem;
+}
+
+.invitation-greeting {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.08rem);
+  color: var(--color-ink-soft);
+}
+
+.card-guest-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.22rem, 1rem + 1vw, 1.56rem);
+  line-height: 1.24;
+  color: var(--color-ink);
+  max-inline-size: 24ch;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.invitation-body {
+  font-family: var(--font-serif);
+  font-size: clamp(0.92rem, 0.86rem + 0.3vw, 1.04rem);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+  max-inline-size: 30ch;
+  text-wrap: pretty;
+}
+
+/* Front face — Hero couple names */
+.couple-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  padding-block: 0.15rem;
+}
+
+.couple-name {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 1.65rem + 2.3vw, 2.95rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.couple-ampersand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1;
+  color: var(--color-accent-gold);
+}
+
+.card-summary-date {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+/* Back face — Editorial date & venue */
+.date-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: 100%;
+}
+
+.date-weekday {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.date-columns {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  inline-size: 100%;
+  max-inline-size: 18rem;
+  padding-block: 0.45rem;
+  border-block: 1px solid var(--color-paper-border);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.date-side {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 0.88rem + 0.4vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.date-day {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 2rem + 2.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-wax);
+  padding-inline: 0.5rem;
+}
+
+.date-lunar {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.88rem, 0.82rem + 0.28vw, 0.98rem);
+  color: var(--color-ink-soft);
+  text-wrap: balance;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  max-inline-size: 18rem;
+}
+
+.schedule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.schedule-item__label {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+.schedule-item__time {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.venue-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.45rem;
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 1rem + 0.6vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.26;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.venue-hall {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-strong);
+}
+
+.venue-address {
+  font-family: var(--font-sans);
+  font-size: clamp(0.74rem, 0.7rem + 0.2vw, 0.82rem);
+  line-height: 1.48;
+  color: var(--color-ink-soft);
+  max-inline-size: 32ch;
+  text-wrap: pretty;
+}
+
+.venue-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-block-start: 0.3rem;
+  min-block-size: var(--target-size);
+  padding-inline: 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-paper-border);
+  background-color: var(--color-accent-gold-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-gold-strong);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.venue-map-link:hover {
+  border-color: var(--color-accent-gold);
+  background-color: var(--color-accent-gold-hover);
+}
+
+.closing-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.88rem, 0.82rem + 0.28vw, 0.98rem);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+  max-inline-size: 30ch;
+  text-wrap: pretty;
+}
+
+/* Flip action button */
+.card-flip-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: var(--target-size);
+  padding-inline: 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-paper-border);
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms var(--ease-paper);
+}
+
+.card-flip-btn:hover {
+  background-color: var(--color-accent-gold-subtle);
+  border-color: var(--color-accent-gold);
+}
+
+.card-flip-btn:active {
+  transform: scale(0.97);
+}
+
+/* Reduced motion: clean crossfade instead of 3D flip */
+@media (prefers-reduced-motion: reduce) {
+  .card-stage {
+    transform: none;
+    transition: opacity var(--duration-reduced) ease;
+  }
+
+  .card-rotator,
+  .card-rotator[data-face='back'],
+  .card-face--front,
+  .card-face--back {
+    transform: none;
+    transition: none;
+  }
+
+  .card-face {
+    transition: opacity var(--duration-reduced) ease;
+  }
+
+  .card-rotator[data-face='front'] .card-face--back,
+  .card-rotator[data-face='back'] .card-face--front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-rotator[data-face='front'] .card-face--front,
+  .card-rotator[data-face='back'] .card-face--back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Compact vertical spacing for short mobile screens */
+@media (max-block-size: 700px) {
+  .card-stage {
+    padding-block-start: 1.75rem;
+  }
+
+  .card-face {
+    min-block-size: min(31rem, calc(100dvh - 3.5rem));
+    padding: 1.1rem 1rem;
+    gap: 0.5rem;
+  }
+}

@@ -1,0 +1,83 @@
+:root {
+  /* Palette — Editorial Paper */
+  --color-canvas: #efe7da;
+  --color-canvas-deep: #e2d5c0;
+  --color-paper: #fbf8f1;
+  --color-paper-warm: #f4ede0;
+  --color-paper-border: rgba(166, 131, 75, 0.36);
+  --color-paper-border-soft: rgba(166, 131, 75, 0.18);
+
+  --color-envelope-body: #eadfcb;
+  --color-envelope-pocket-left: #e3d5be;
+  --color-envelope-pocket-right: #ded0b8;
+  --color-envelope-pocket-bottom: #e7dac5;
+  --color-envelope-flap: #efe4d2;
+  --color-envelope-inner: #f7f1e5;
+  --color-envelope-crease: rgba(107, 84, 58, 0.16);
+
+  --color-ink: #2b2420;
+  --color-ink-soft: #5c5149;
+  --color-ink-faint: #84776c;
+
+  --color-accent-gold: #a6834b;
+  --color-accent-gold-strong: #876632;
+  --color-accent-gold-subtle: rgba(166, 131, 75, 0.12);
+  --color-accent-gold-hover: rgba(166, 131, 75, 0.2);
+
+  --color-wax: #8b2635;
+  --color-wax-light: #ab3c4c;
+  --color-wax-deep: #5c1520;
+  --color-wax-ink: #f6e4c1;
+  --color-wax-ring: rgba(246, 228, 193, 0.42);
+  --color-wax-ring-shadow: rgba(45, 10, 16, 0.45);
+  --color-flap-shadow: rgba(43, 36, 32, 0.12);
+  --color-letter-shadow: rgba(43, 36, 32, 0.16);
+
+  --color-surface-btn: rgba(251, 248, 241, 0.86);
+  --color-surface-btn-hover: rgba(251, 248, 241, 0.98);
+  --color-focus-ring: #876632;
+
+  /* Typography — Full Vietnamese diacritic support */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-envelope: 6px;
+  --radius-card: 4px;
+  --radius-pill: 999px;
+
+  /* Paper shadows */
+  --shadow-envelope:
+    0 24px 48px -20px rgba(43, 36, 32, 0.3),
+    0 8px 18px -8px rgba(43, 36, 32, 0.14);
+  --shadow-card:
+    0 28px 60px -24px rgba(43, 36, 32, 0.28),
+    0 6px 16px -6px rgba(43, 36, 32, 0.12);
+  --shadow-wax:
+    0 10px 20px -6px rgba(48, 12, 18, 0.46),
+    inset 0 2px 3px rgba(255, 224, 210, 0.28),
+    inset 0 -3px 7px rgba(45, 10, 16, 0.46);
+  --shadow-control: 0 8px 20px -10px rgba(43, 36, 32, 0.28);
+
+  /* Motion */
+  --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip: cubic-bezier(0.45, 0.05, 0.2, 1);
+  --duration-seal: 280ms;
+  --duration-flap: 650ms;
+  --duration-rise: 720ms;
+  --duration-stage: 520ms;
+  --duration-flip: 760ms;
+  --duration-reduced: 220ms;
+
+  /* Dimensions & Accessibility targets */
+  --target-size: 2.5rem;
+  --envelope-max-width: 22.5rem;
+  --card-max-width: 26.25rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 2.75rem;
+  }
+}

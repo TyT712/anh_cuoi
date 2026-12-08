@@ -1,0 +1,352 @@
+.envelope-stage {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.6dvh, 1.75rem);
+  text-align: center;
+  padding-block-start: 2rem;
+  transition:
+    opacity var(--duration-stage) var(--ease-paper),
+    transform var(--duration-stage) var(--ease-paper);
+}
+
+.envelope-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  inline-size: 100%;
+  padding-inline: 0.5rem;
+}
+
+.envelope-eyebrow {
+  font-family: var(--font-sans);
+  font-size: clamp(0.68rem, 0.64rem + 0.25vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold-strong);
+  text-wrap: balance;
+}
+
+.envelope-greeting {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.18rem);
+  color: var(--color-ink-soft);
+}
+
+.envelope-guest-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.05rem);
+  line-height: 1.24;
+  color: var(--color-ink);
+  max-inline-size: 24ch;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* 3D Envelope Shell */
+.envelope-scene {
+  inline-size: min(100%, var(--envelope-max-width));
+  perspective: 1200px;
+}
+
+.envelope {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 1.46 / 1;
+  border-radius: var(--radius-envelope);
+  background-color: var(--color-envelope-body);
+  box-shadow: var(--shadow-envelope);
+  transform-style: preserve-3d;
+  transition:
+    transform var(--duration-rise) var(--ease-paper),
+    opacity var(--duration-stage) var(--ease-paper);
+}
+
+/* Inner subtle cream lining visible when flap opens */
+.envelope__cavity {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-envelope);
+  background: linear-gradient(180deg, var(--color-envelope-inner) 0%, var(--color-envelope-body) 100%);
+  border: 1px solid var(--color-envelope-crease);
+}
+
+/* Preview card tucked inside the envelope pocket */
+.envelope__letter {
+  position: absolute;
+  inset-inline: 6%;
+  inset-block-start: 9%;
+  block-size: 84%;
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-paper-border);
+  box-shadow: 0 4px 16px -6px var(--color-letter-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.85rem;
+  z-index: 2;
+  transform: translateY(0) scale(0.98);
+  transition: transform var(--duration-rise) var(--ease-paper);
+}
+
+.envelope__letter::after {
+  content: '';
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid var(--color-paper-border-soft);
+  pointer-events: none;
+}
+
+.envelope__letter-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold);
+}
+
+.envelope__letter-couple {
+  font-family: var(--font-script);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+/* Front mitered paper pocket flaps */
+.envelope__pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--radius-envelope);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope__pocket-left,
+.envelope__pocket-right,
+.envelope__pocket-bottom {
+  position: absolute;
+  inset: 0;
+}
+
+.envelope__pocket-left {
+  background-color: var(--color-envelope-pocket-left);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.envelope__pocket-right {
+  background-color: var(--color-envelope-pocket-right);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.envelope__pocket-bottom {
+  background: linear-gradient(180deg, var(--color-envelope-pocket-bottom) 46%, var(--color-envelope-body) 100%);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  filter: drop-shadow(0 -1px 0 var(--color-envelope-crease));
+}
+
+/* Top triangular flap with 3D rotation */
+.envelope__flap {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 56%;
+  z-index: 4;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-flap) var(--ease-paper);
+  pointer-events: none;
+}
+
+.envelope__flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope__flap-face--front {
+  background: linear-gradient(180deg, var(--color-envelope-flap) 0%, var(--color-envelope-pocket-bottom) 100%);
+  filter: drop-shadow(0 2px 3px var(--color-flap-shadow));
+}
+
+.envelope__flap-face--back {
+  background-color: var(--color-envelope-inner);
+  transform: rotateX(180deg);
+}
+
+/* Embossed Wax Seal Button — hitbox stays stationary while inner disc animates */
+.wax-seal-btn {
+  position: absolute;
+  inset-block-start: 54%;
+  inset-inline-start: 50%;
+  z-index: 6;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  min-inline-size: var(--target-size);
+  min-block-size: var(--target-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity var(--duration-seal) var(--ease-paper);
+}
+
+.wax-seal-btn__disc {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, var(--color-wax-light) 0%, var(--color-wax) 52%, var(--color-wax-deep) 100%);
+  box-shadow: var(--shadow-wax);
+  color: var(--color-wax-ink);
+  display: grid;
+  place-items: center;
+  transition:
+    transform var(--duration-seal) var(--ease-paper),
+    box-shadow 220ms ease;
+}
+
+/* Debossed wax inner ring */
+.wax-seal-btn__disc::before {
+  content: '';
+  position: absolute;
+  inset: 0.36rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-wax-ring);
+  box-shadow: inset 0 1px 2px var(--color-wax-ring-shadow);
+  pointer-events: none;
+}
+
+.wax-seal-btn:hover .wax-seal-btn__disc {
+  transform: scale(1.06);
+}
+
+.wax-seal-btn:active .wax-seal-btn__disc {
+  transform: scale(0.95);
+}
+
+.wax-seal-btn__monogram {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 1px var(--color-wax-ring-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wax-seal-btn__disc {
+    animation: seal-breathe 2.8s ease-in-out infinite;
+  }
+
+  .wax-seal-btn:hover .wax-seal-btn__disc,
+  .wax-seal-btn:focus-visible .wax-seal-btn__disc {
+    animation: none;
+  }
+}
+
+@keyframes seal-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.envelope-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.envelope-hint {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-soft);
+}
+
+.envelope-date {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-gold-strong);
+}
+
+/* Opening sequence states */
+.stage[data-stage='opening'] .wax-seal-btn,
+.stage[data-stage='opened'] .wax-seal-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage[data-stage='opening'] .wax-seal-btn__disc,
+.stage[data-stage='opened'] .wax-seal-btn__disc {
+  animation: none;
+  transform: scale(0.8);
+}
+
+.stage[data-stage='opening'] .envelope__flap,
+.stage[data-stage='opened'] .envelope__flap {
+  transform: rotateX(-180deg);
+  z-index: 1;
+}
+
+.stage[data-stage='opening'] .envelope__letter {
+  transform: translateY(-46%) scale(1.03);
+  transition-delay: 240ms;
+}
+
+.stage[data-stage='opening'] .envelope-header,
+.stage[data-stage='opening'] .envelope-footer {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.stage[data-stage='opened'] .envelope-stage {
+  opacity: 0;
+  transform: translateY(1.75rem) scale(0.94);
+  pointer-events: none;
+}
+
+/* Reduced motion: skip 3D flap & pull, use crisp opacity fade */
+@media (prefers-reduced-motion: reduce) {
+  .envelope-stage,
+  .envelope,
+  .envelope__flap,
+  .envelope__letter,
+  .wax-seal-btn,
+  .wax-seal-btn__disc {
+    transition: opacity var(--duration-reduced) ease;
+  }
+
+  .stage[data-stage='opening'] .envelope__flap,
+  .stage[data-stage='opened'] .envelope__flap,
+  .stage[data-stage='opening'] .envelope__letter,
+  .stage[data-stage='opened'] .envelope-stage,
+  .stage[data-stage='opening'] .wax-seal-btn__disc,
+  .stage[data-stage='opened'] .wax-seal-btn__disc {
+    transform: none;
+  }
+}
