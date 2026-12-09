@@ -6,13 +6,13 @@ Tài liệu này định nghĩa các quy tắc bắt buộc dành cho mọi AI c
 
 ## 1. Bối cảnh & Ranh giới phạm vi (Scope Guardrails)
 
-- **Mục tiêu dự án:** Xây dựng thiệp mời đám cưới điện tử dạng **thiệp giấy phiên bản động siêu tối giản (1–2 màn hình)** dành riêng cho **1 đám cưới duy nhất**, sử dụng **1 phiên bản chung** và cá nhân hóa tên khách mời qua tham số URL `?to=`.
+- **Mục tiêu dự án:** Xây dựng thiệp mời đám cưới điện tử dạng **thiệp giấy phiên bản động siêu tối giản (1–2 màn hình)** dành riêng cho **1 đám cưới duy nhất** gồm **1 Lễ Vu Quy** và **1 Lễ Thành Hôn** (khác thời gian và địa điểm), cá nhân hóa tên khách mời qua tham số URL `?to=`.
 - **Luồng trải nghiệm cốt lõi:**
   1. **Màn 1:** Phong bì giấy mỹ thuật hiển thị tên khách mời và con dấu sáp.
   2. **Tương tác mở:** Chạm dấu sáp / phong bì → mở nắp 3D, rút tờ thiệp lên, đồng thời phát nhạc nền (dựa trên user gesture).
-  3. **Màn 2:** Nội dung thiệp hiển thị gọn trong 1 khung hình (`100dvh`), hỗ trợ lật 2 mặt (Lời mời & Giờ giấc/Địa điểm) kèm nút bật/tắt nhạc nền.
+  3. **Màn 2:** Nội dung thiệp hiển thị gọn trong 1 khung hình (`100dvh`) gồm lời mời và lịch trình 2 buổi lễ (Lễ Vu Quy & Lễ Thành Hôn) kèm nút bật/tắt nhạc nền. Trên nhánh `feat/vu-quy-thanh-hon` đang cung cấp 3 route demo (`/demo-1/`, `/demo-2/`, `/demo-3/`) để so sánh phương án bố cục trước khi chốt 1 phương án duy nhất.
 - **Ranh giới tuyệt đối (Strict Non-Goals):**
-  - **KHÔNG** tự ý thêm tính năng ngoài yêu cầu như: RSVP, sổ lưu bút, hộp mừng cưới QR, đồng hồ đếm ngược, album ảnh dài, trang admin/tạo link nội bộ, phân tách bản Nhà Trai / Nhà Gái, hay OG động phía server.
+  - **KHÔNG** tự ý thêm tính năng ngoài yêu cầu như: RSVP, sổ lưu bút, hộp mừng cưới QR, đồng hồ đếm ngược, album ảnh dài, trang admin/tạo link nội bộ hay OG động phía server.
   - **KHÔNG** biến thiết kế thành trang landing page cuộn dài.
   - Nếu nhận thấy một ý tưởng cải tiến nằm ngoài phạm vi trên, chỉ đề xuất ngắn gọn cho người dùng — **không tự triển khai**.
 

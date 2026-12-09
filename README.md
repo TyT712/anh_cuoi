@@ -2,7 +2,7 @@
 
 Thiệp mời đám cưới điện tử phiên bản **thiệp giấy động siêu tối giản (1–2 màn hình)** dành riêng cho một cặp đôi. Dự án được xây dựng hoàn toàn bằng web tĩnh siêu nhẹ, tập trung tối đa vào cảm giác mở thiệp giấy mỹ thuật chân thực, typography tiếng Việt tinh tế, hiệu ứng chuyển cảnh mượt mà 60fps và nhạc nền êm dịu khi khách mời mở link trên điện thoại (Zalo, Messenger, trình duyệt di động).
 
-> **Trạng thái hiện tại:** Mã nguồn hoàn chỉnh với dữ liệu mẫu (placeholder) tại `src/config/wedding.ts`, nhạc nền thử nghiệm tại `public/audio/bgm.mp3` và ảnh bìa OG mẫu tại `public/og-image.jpg`. Chỉ cần thay thông tin đám cưới thật để triển khai chính thức.
+> **Trạng thái hiện tại (`feat/vu-quy-thanh-hon`):** Hỗ trợ 2 buổi lễ khác thời gian & địa điểm (**Lễ Vu Quy** và **Lễ Thành Hôn**) trong `src/config/wedding.ts`, kèm **3 đường dẫn demo** (`/demo-1/`, `/demo-2/`, `/demo-3/`) để so sánh trực tiếp 3 phương án bố cục trước khi chốt bản cuối.
 
 ---
 
@@ -57,11 +57,19 @@ Thiệp mời đám cưới điện tử phiên bản **thiệp giấy động s
 
 ---
 
-## Cấu trúc thư mục
+### 3 đường dẫn Demo so sánh bố cục (Lễ Vu Quy & Lễ Thành Hôn)
+- **`/demo-1/` (và `/` mặc định) — Phương án 1:** Lật 2 mặt 3D + thanh **Tab `Lễ Vu Quy | Lễ Thành Hôn`** ở Mặt 2 (hỗ trợ thêm tham số tùy chọn `?tab=vu-quy` hoặc `?tab=thanh-hon`).
+- **`/demo-2/` — Phương án 2:** Bộ **3 tờ thiệp rời xếp chồng** (*Lời mời* → *Lễ Vu Quy* → *Lễ Thành Hôn*), chuyển tờ bằng nút hoặc vuốt ngang.
+- **`/demo-3/` — Phương án 3:** Lật 2 mặt 3D, hiển thị **song song cả 2 buổi lễ** ngay trên Mặt 2 trong cùng 1 ánh nhìn.
+
+### Cấu trúc thư mục
 
 ```text
 thiep_moi_dong/
-├── index.html                  # Khung HTML, thẻ Open Graph tĩnh & font
+├── index.html                  # Bản mặc định (Phương án 1)
+├── demo-1/index.html           # Demo Phương án 1: 2 mặt + Tab 2 lễ
+├── demo-2/index.html           # Demo Phương án 2: Bộ 3 tờ thiệp xếp chồng
+├── demo-3/index.html           # Demo Phương án 3: 2 mặt + 2 lễ song song
 ├── public/
 │   ├── favicon.svg             # Biểu tượng dấu sáp trên tab trình duyệt
 │   ├── og-image.jpg            # Ảnh bìa 1200×630 hiển thị khi gửi Zalo/Messenger
@@ -69,20 +77,20 @@ thiep_moi_dong/
 │       └── bgm.mp3             # Nhạc nền nhẹ (nén tối ưu cho di động)
 ├── src/
 │   ├── config/
-│   │   └── wedding.ts          # Toàn bộ thông tin đám cưới (cô dâu, chú rể, hai họ, giờ giấc, địa điểm)
+│   │   └── wedding.ts          # Toàn bộ thông tin cặp đôi, hai họ, Lễ Vu Quy & Lễ Thành Hôn
 │   ├── modules/
-│   │   ├── guest.ts            # Đọc, làm sạch (sanitize) & fallback tham số ?to=
-│   │   ├── envelope.ts         # Quản lý trạng thái đóng/mở phong bì & lật 2 mặt thiệp
+│   │   ├── guest.ts            # Đọc, làm sạch (sanitize) ?to= & ?tab=
+│   │   ├── envelope.ts         # Trạng thái phong bì, lật 2 mặt, tab 2 lễ & bộ 3 tờ xếp chồng
 │   │   └── audio.ts            # Quản lý phát/tắt nhạc nền & vòng đời tab
 │   ├── styles/
 │   │   ├── tokens.css          # Design tokens (màu giấy, chữ, font, timing)
 │   │   ├── base.css            # Reset, layout 100dvh, typography & reduced-motion
 │   │   ├── envelope.css        # Phong bì giấy, con dấu sáp & hiệu ứng mở nắp 3D
-│   │   └── card.css            # Bố cục tấm thiệp 2 mặt & hiệu ứng lật 3D
-│   └── main.ts                 # Điểm khởi chạy ứng dụng
+│   │   └── card.css            # Bố cục thẻ cho cả 3 phương án (Tab, 3 tờ, Song song)
+│   └── main.ts                 # Điểm khởi chạy chung cho mọi route
 ├── tests/
-│   ├── guest.test.ts           # Unit test cho parse/sanitize tham số ?to=
-│   └── envelope.test.ts        # Unit test cho chuyển trạng thái mở/lật thiệp
+│   ├── guest.test.ts           # Unit test cho parse/sanitize ?to= & ?tab=
+│   └── envelope.test.ts        # Unit test cho trạng thái phong bì, lật mặt & bộ 3 tờ
 ├── tsconfig.json
 ├── vite.config.ts
 ├── package.json

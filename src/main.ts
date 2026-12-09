@@ -3,10 +3,24 @@ import './styles/base.css';
 import './styles/envelope.css';
 import './styles/card.css';
 
-import { weddingConfig } from './config/wedding';
+import {
+  weddingConfig,
+  type CeremonyInfo,
+  type CeremonyKey,
+} from './config/wedding';
 import { createAudioController } from './modules/audio';
-import { initEnvelopeExperience } from './modules/envelope';
-import { getGuestNameFromSearch } from './modules/guest';
+import {
+  initCeremonyTabs,
+  initEnvelopeStage,
+  initFlipCard,
+  initStackCard,
+} from './modules/envelope';
+import {
+  getGuestNameFromSearch,
+  getInitialCeremonyFromSearch,
+} from './modules/guest';
+
+type LayoutMode = 'tabs' | 'stack' | 'dual';
 
 function getRequiredElement<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -17,7 +31,9 @@ function getRequiredElement<T extends HTMLElement>(id: string): T {
 }
 
 function setFieldText(field: string, value: string): void {
-  const elements = document.querySelectorAll<HTMLElement>(`[data-field="${field}"]`);
+  const elements = document.querySelectorAll<HTMLElement>(
+    `[data-field="${field}"]`,
+  );
   elements.forEach((el) => {
     el.textContent = value;
   });
@@ -32,8 +48,45 @@ function isSafeHttpsUrl(rawUrl: string): boolean {
   }
 }
 
-function hydrateContent(guestName: string): void {
-  document.title = weddingConfig.pageTitle;
+function hydrateCeremony(prefix: CeremonyKey, ceremony: CeremonyInfo): void {
+  setFieldText(`${prefix}.title`, ceremony.title);
+  setFieldText(`${prefix}.shortDate`, ceremony.shortDate);
+  setFieldText(`${prefix}.compactDateLine`, ceremony.compactDateLine);
+  setFieldText(`${prefix}.compactScheduleLine`, ceremony.compactScheduleLine);
+  setFieldText(`${prefix}.dayOfWeek`, ceremony.dayOfWeek);
+  setFieldText(`${prefix}.dayNumber`, ceremony.dayNumber);
+  setFieldText(`${prefix}.monthLabel`, ceremony.monthLabel);
+  setFieldText(`${prefix}.year`, ceremony.year);
+  setFieldText(`${prefix}.lunarDate`, ceremony.lunarDate);
+  setFieldText(`${prefix}.receptionLabel`, ceremony.receptionLabel);
+  setFieldText(`${prefix}.receptionTime`, ceremony.receptionTime);
+  setFieldText(`${prefix}.ceremonyLabel`, ceremony.ceremonyLabel);
+  setFieldText(`${prefix}.ceremonyTime`, ceremony.ceremonyTime);
+  setFieldText(`${prefix}.venueName`, ceremony.venueName);
+  setFieldText(`${prefix}.venueHall`, ceremony.venueHall);
+  setFieldText(`${prefix}.venueCompactName`, ceremony.venueCompactName);
+  setFieldText(`${prefix}.venueAddress`, ceremony.venueAddress);
+  setFieldText(`${prefix}.mapLabel`, ceremony.mapLabel);
+  setFieldText(`${prefix}.compactMapLabel`, ceremony.compactMapLabel);
+
+  const mapLinks = document.querySelectorAll<HTMLAnchorElement>(
+    `a[data-map-link="${prefix}"]`,
+  );
+  mapLinks.forEach((link) => {
+    if (isSafeHttpsUrl(ceremony.mapUrl)) {
+      link.href = ceremony.mapUrl;
+      link.setAttribute('aria-label', ceremony.mapLabel);
+      link.hidden = false;
+    } else {
+      link.hidden = true;
+    }
+  });
+}
+
+function hydrateContent(guestName: string, demoLabel?: string): void {
+  document.title = demoLabel
+    ? `${demoLabel} — ${weddingConfig.pageTitle}`
+    : weddingConfig.pageTitle;
 
   setFieldText('guestName', guestName);
   setFieldText('eyebrow', weddingConfig.invitation.eyebrow);
@@ -43,7 +96,20 @@ function hydrateContent(guestName: string): void {
   setFieldText('invitationBody', weddingConfig.invitation.body);
   setFieldText('closingNote', weddingConfig.invitation.closingNote);
   setFieldText('flipToDetailsLabel', weddingConfig.invitation.flipToDetailsLabel);
-  setFieldText('flipToInvitationLabel', weddingConfig.invitation.flipToInvitationLabel);
+  setFieldText(
+    'flipToInvitationLabel',
+    weddingConfig.invitation.flipToInvitationLabel,
+  );
+  setFieldText('scheduleEyebrow', weddingConfig.invitation.scheduleEyebrow);
+  setFieldText(
+    'envelopeSummaryDate',
+    weddingConfig.invitation.envelopeSummaryDate,
+  );
+  setFieldText('cardSummaryDate', weddingConfig.invitation.cardSummaryDate);
+
+  setFieldText('sheetInvitation', weddingConfig.invitation.sheetLabels.invitation);
+  setFieldText('sheetVuQuy', weddingConfig.invitation.sheetLabels.vuQuy);
+  setFieldText('sheetThanhHon', weddingConfig.invitation.sheetLabels.thanhHon);
 
   setFieldText('monogram', weddingConfig.couple.monogram);
   setFieldText('groomShortName', weddingConfig.couple.groomShortName);
@@ -61,43 +127,27 @@ function hydrateContent(guestName: string): void {
   setFieldText('brideFather', weddingConfig.families.bride.father);
   setFieldText('brideMother', weddingConfig.families.bride.mother);
 
-  setFieldText('summaryDate', weddingConfig.event.summaryDate);
-  setFieldText('venueEyebrow', weddingConfig.venue.sectionEyebrow);
-  setFieldText('dayOfWeek', weddingConfig.event.dayOfWeek);
-  setFieldText('monthLabel', weddingConfig.event.monthLabel);
-  setFieldText('dayNumber', weddingConfig.event.dayNumber);
-  setFieldText('year', weddingConfig.event.year);
-  setFieldText('lunarDate', weddingConfig.event.lunarDate);
+  hydrateCeremony('vuQuy', weddingConfig.ceremonies.vuQuy);
+  hydrateCeremony('thanhHon', weddingConfig.ceremonies.thanhHon);
+}
 
-  setFieldText('receptionLabel', weddingConfig.event.receptionLabel);
-  setFieldText('receptionTime', weddingConfig.event.receptionTime);
-  setFieldText('ceremonyLabel', weddingConfig.event.ceremonyLabel);
-  setFieldText('ceremonyTime', weddingConfig.event.ceremonyTime);
-
-  setFieldText('venueName', weddingConfig.venue.name);
-  setFieldText('venueHall', weddingConfig.venue.hall);
-  setFieldText('venueAddress', weddingConfig.venue.address);
-  setFieldText('mapLabel', weddingConfig.venue.mapLabel);
-
-  const mapLink = document.getElementById('venue-map-link') as HTMLAnchorElement | null;
-  if (mapLink) {
-    if (isSafeHttpsUrl(weddingConfig.venue.mapUrl)) {
-      mapLink.href = weddingConfig.venue.mapUrl;
-      mapLink.hidden = false;
-    } else {
-      mapLink.hidden = true;
-    }
+function parseLayoutMode(raw: string | undefined): LayoutMode {
+  if (raw === 'stack' || raw === 'dual') {
+    return raw;
   }
+  return 'tabs';
 }
 
 function bootstrap(): void {
+  const stageEl = getRequiredElement<HTMLElement>('stage');
+  const layoutMode = parseLayoutMode(stageEl.dataset.layout);
   const guestName = getGuestNameFromSearch(
     window.location.search,
     weddingConfig.guest.defaultName,
     weddingConfig.guest.maxLength,
   );
 
-  hydrateContent(guestName);
+  hydrateContent(guestName, stageEl.dataset.demoLabel);
 
   const audioToggle = getRequiredElement<HTMLButtonElement>('audio-toggle');
   const audioController = createAudioController({
@@ -108,20 +158,82 @@ function bootstrap(): void {
     toggleButton: audioToggle,
   });
 
-  initEnvelopeExperience({
-    stageEl: getRequiredElement<HTMLElement>('stage'),
+  let onOpenedCallback: () => void = () => {};
+
+  const envelopeStage = initEnvelopeStage({
+    stageEl,
     envelopeStageEl: getRequiredElement<HTMLElement>('envelope-stage'),
     cardStageEl: getRequiredElement<HTMLElement>('card-stage'),
     sealButton: getRequiredElement<HTMLButtonElement>('wax-seal-btn'),
+    onOpenGesture: () => {
+      audioController.playFromGesture();
+    },
+    onOpened: () => {
+      onOpenedCallback();
+    },
+  });
+
+  if (layoutMode === 'stack') {
+    const sheets = [
+      getRequiredElement<HTMLElement>('sheet-invitation'),
+      getRequiredElement<HTMLElement>('sheet-vu-quy'),
+      getRequiredElement<HTMLElement>('sheet-thanh-hon'),
+    ];
+    const stepButtons = [
+      getRequiredElement<HTMLButtonElement>('step-invitation-btn'),
+      getRequiredElement<HTMLButtonElement>('step-vu-quy-btn'),
+      getRequiredElement<HTMLButtonElement>('step-thanh-hon-btn'),
+    ];
+
+    initStackCard({
+      stackEl: getRequiredElement<HTMLElement>('card-stack'),
+      sheets,
+      stepButtons,
+      prevButton: getRequiredElement<HTMLButtonElement>('stack-prev-btn'),
+      nextButton: getRequiredElement<HTMLButtonElement>('stack-next-btn'),
+      counterEl: getRequiredElement<HTMLElement>('stack-counter'),
+      isOpened: () => envelopeStage.getStage() === 'opened',
+    });
+
+    onOpenedCallback = () => {
+      sheets[0]?.focus({ preventScroll: true });
+    };
+    return;
+  }
+
+  const flipCard = initFlipCard({
     cardRotatorEl: getRequiredElement<HTMLElement>('card-rotator'),
     cardFrontEl: getRequiredElement<HTMLElement>('card-front'),
     cardBackEl: getRequiredElement<HTMLElement>('card-back'),
     toDetailsButton: getRequiredElement<HTMLButtonElement>('flip-to-details-btn'),
-    toInvitationButton: getRequiredElement<HTMLButtonElement>('flip-to-invitation-btn'),
-    onOpenGesture: () => {
-      audioController.playFromGesture();
-    },
+    toInvitationButton: getRequiredElement<HTMLButtonElement>(
+      'flip-to-invitation-btn',
+    ),
+    isOpened: () => envelopeStage.getStage() === 'opened',
   });
+
+  onOpenedCallback = () => {
+    flipCard.focusActiveFace();
+  };
+
+  if (layoutMode === 'tabs') {
+    initCeremonyTabs({
+      tablistEl: getRequiredElement<HTMLElement>('ceremony-tablist'),
+      tabs: [
+        {
+          key: 'vuQuy',
+          tabEl: getRequiredElement<HTMLButtonElement>('tab-vu-quy'),
+          panelEl: getRequiredElement<HTMLElement>('panel-vu-quy'),
+        },
+        {
+          key: 'thanhHon',
+          tabEl: getRequiredElement<HTMLButtonElement>('tab-thanh-hon'),
+          panelEl: getRequiredElement<HTMLElement>('panel-thanh-hon'),
+        },
+      ],
+      initialKey: getInitialCeremonyFromSearch(window.location.search),
+    });
+  }
 }
 
 bootstrap();

@@ -3,6 +3,7 @@ import {
   DEFAULT_GUEST_NAME,
   DEFAULT_MAX_GUEST_LENGTH,
   getGuestNameFromSearch,
+  getInitialCeremonyFromSearch,
   sanitizeGuestName,
 } from '../src/modules/guest';
 
@@ -40,7 +41,11 @@ describe('sanitizeGuestName', () => {
     expect(Array.from(result).length).toBe(DEFAULT_MAX_GUEST_LENGTH);
 
     const withEmojiBoundary = `${'A'.repeat(79)}💐✨`;
-    const emojiResult = sanitizeGuestName(withEmojiBoundary, DEFAULT_GUEST_NAME, 80);
+    const emojiResult = sanitizeGuestName(
+      withEmojiBoundary,
+      DEFAULT_GUEST_NAME,
+      80,
+    );
     expect(Array.from(emojiResult).length).toBe(80);
     expect(emojiResult.endsWith('💐')).toBe(true);
   });
@@ -76,5 +81,21 @@ describe('getGuestNameFromSearch', () => {
     expect(
       getGuestNameFromSearch('?to=%3Cscript%3Ealert(1)%3C%2Fscript%3E'),
     ).toBe('<script>alert(1)</script>');
+  });
+});
+
+describe('getInitialCeremonyFromSearch', () => {
+  it('defaults to vuQuy when tab param is absent or unrecognized', () => {
+    expect(getInitialCeremonyFromSearch('')).toBe('vuQuy');
+    expect(getInitialCeremonyFromSearch('?to=Anh+Minh')).toBe('vuQuy');
+    expect(getInitialCeremonyFromSearch('?tab=other')).toBe('vuQuy');
+  });
+
+  it('selects thanhHon or vuQuy from case-insensitive tab param', () => {
+    expect(getInitialCeremonyFromSearch('?tab=vu-quy')).toBe('vuQuy');
+    expect(getInitialCeremonyFromSearch('?tab=thanh-hon')).toBe('thanhHon');
+    expect(getInitialCeremonyFromSearch('?to=Anh+Minh&tab=THANH-HON')).toBe(
+      'thanhHon',
+    );
   });
 });

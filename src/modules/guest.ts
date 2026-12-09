@@ -1,3 +1,5 @@
+import type { CeremonyKey } from '../config/wedding';
+
 export const DEFAULT_GUEST_NAME = 'Quý khách';
 export const DEFAULT_MAX_GUEST_LENGTH = 80;
 
@@ -47,4 +49,17 @@ export function getGuestNameFromSearch(
 ): string {
   const params = new URLSearchParams(search);
   return sanitizeGuestName(params.get('to'), fallback, maxLength);
+}
+
+/**
+ * Resolves the optional `?tab=vu-quy|thanh-hon` query parameter for Demo 1.
+ * Defaults to `'vuQuy'` when absent or unrecognized.
+ */
+export function getInitialCeremonyFromSearch(search: string): CeremonyKey {
+  const params = new URLSearchParams(search);
+  const raw = params.get('tab')?.trim().toLowerCase();
+  if (raw === 'thanh-hon' || raw === 'thanhhon') {
+    return 'thanhHon';
+  }
+  return 'vuQuy';
 }

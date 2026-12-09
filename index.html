@@ -9,20 +9,20 @@
     <title>Thiệp Mời Cưới</title>
     <meta
       name="description"
-      content="Trân trọng kính mời Quý khách đến chung vui trong ngày lễ thành hôn của chúng tôi."
+      content="Trân trọng kính mời Quý khách đến chung vui Lễ Vu Quy và Lễ Thành Hôn cùng gia đình chúng tôi."
     />
 
-    <!-- Open Graph tĩnh cho Zalo / Messenger (cập nhật tên miền production trước khi deploy) -->
+    <!-- Open Graph tĩnh cho Zalo / Messenger -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Thiệp Mời Lễ Thành Hôn" />
+    <meta property="og:title" content="Thiệp Mời Hôn Lễ — Minh Quân &amp; Thảo Linh" />
     <meta
       property="og:description"
-      content="Trân trọng kính mời Quý khách chạm mở thiệp và chung vui cùng gia đình chúng tôi."
+      content="Trân trọng kính mời Quý khách chạm mở thiệp xem lịch trình Lễ Vu Quy &amp; Lễ Thành Hôn."
     />
-    <meta property="og:image" content="https://your-domain.com/og-image.jpg" />
+    <meta property="og:image" content="https://anh-cuoi.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://your-domain.com/" />
+    <meta property="og:url" content="https://anh-cuoi.vercel.app/" />
     <meta name="theme-color" content="#efe7da" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -50,7 +50,7 @@
       <span class="audio-toggle__label" aria-hidden="true">Nhạc</span>
     </button>
 
-    <main id="stage" class="stage" data-stage="closed">
+    <main id="stage" class="stage" data-stage="closed" data-layout="tabs">
       <!-- Màn 1: Phong bì giấy mỹ thuật & con dấu sáp -->
       <section
         id="envelope-stage"
@@ -98,11 +98,11 @@
 
         <footer class="envelope-footer">
           <p class="envelope-hint" data-field="envelopeHint"></p>
-          <p class="envelope-date" data-field="summaryDate"></p>
+          <p class="envelope-date" data-field="envelopeSummaryDate"></p>
         </footer>
       </section>
 
-      <!-- Màn 2: Thiệp giấy 2 mặt gọn trong 1 khung hình -->
+      <!-- Màn 2 (Phương án 1): Lật 2 mặt + Tab Lễ Vu Quy | Lễ Thành Hôn -->
       <section
         id="card-stage"
         class="card-stage"
@@ -112,7 +112,6 @@
       >
         <div class="card-scene">
           <div id="card-rotator" class="card-rotator" data-face="front">
-            <!-- Mặt 1: Lời mời -->
             <article
               id="card-front"
               class="card-face card-face--front"
@@ -153,7 +152,7 @@
                 <p class="couple-name" data-field="brideShortName"></p>
               </div>
 
-              <p class="card-summary-date" data-field="summaryDate"></p>
+              <p class="card-summary-date" data-field="cardSummaryDate"></p>
 
               <button
                 id="flip-to-details-btn"
@@ -180,7 +179,6 @@
               </button>
             </article>
 
-            <!-- Mặt 2: Thời gian & Địa điểm -->
             <article
               id="card-back"
               class="card-face card-face--back"
@@ -189,64 +187,158 @@
               aria-hidden="true"
               inert
             >
-              <p class="card-eyebrow" data-field="venueEyebrow"></p>
+              <p class="card-eyebrow" data-field="scheduleEyebrow"></p>
 
-              <div class="ornament-divider" aria-hidden="true">
-                <span class="ornament-divider__diamond"></span>
-              </div>
-
-              <div class="date-showcase">
-                <p class="date-weekday" data-field="dayOfWeek"></p>
-                <div class="date-columns">
-                  <span class="date-side" data-field="monthLabel"></span>
-                  <span class="date-day" data-field="dayNumber"></span>
-                  <span class="date-side" data-field="year"></span>
-                </div>
-                <p class="date-lunar" data-field="lunarDate"></p>
-              </div>
-
-              <div class="schedule-row">
-                <div class="schedule-item">
-                  <span class="schedule-item__label" data-field="receptionLabel"></span>
-                  <span class="schedule-item__time" data-field="receptionTime"></span>
-                </div>
-                <div class="families-divider" aria-hidden="true"></div>
-                <div class="schedule-item">
-                  <span class="schedule-item__label" data-field="ceremonyLabel"></span>
-                  <span class="schedule-item__time" data-field="ceremonyTime"></span>
-                </div>
-              </div>
-
-              <div class="venue-block">
-                <h2 class="venue-name" data-field="venueName"></h2>
-                <p class="venue-hall" data-field="venueHall"></p>
-                <p class="venue-address" data-field="venueAddress"></p>
-                <a
-                  id="venue-map-link"
-                  class="venue-map-link"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div class="ceremony-tabs">
+                <div
+                  id="ceremony-tablist"
+                  class="ceremony-tablist"
+                  role="tablist"
+                  aria-label="Chọn buổi lễ"
                 >
-                  <span data-field="mapLabel"></span>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
+                  <button
+                    id="tab-vu-quy"
+                    class="ceremony-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    tabindex="0"
+                    data-field="vuQuy.title"
+                  ></button>
+                  <button
+                    id="tab-thanh-hon"
+                    class="ceremony-tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    tabindex="-1"
+                    data-field="thanhHon.title"
+                  ></button>
+                </div>
 
-              <p class="closing-note" data-field="closingNote"></p>
+                <div class="ceremony-panels">
+                  <div
+                    id="panel-vu-quy"
+                    class="ceremony-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-vu-quy"
+                  >
+                    <div class="ceremony-panel__inner">
+                      <div class="date-showcase">
+                        <p class="date-weekday" data-field="vuQuy.dayOfWeek"></p>
+                        <div class="date-columns">
+                          <span class="date-side" data-field="vuQuy.monthLabel"></span>
+                          <span class="date-day" data-field="vuQuy.dayNumber"></span>
+                          <span class="date-side" data-field="vuQuy.year"></span>
+                        </div>
+                        <p class="date-lunar" data-field="vuQuy.lunarDate"></p>
+                      </div>
+
+                      <div class="schedule-row">
+                        <div class="schedule-item">
+                          <span class="schedule-item__label" data-field="vuQuy.receptionLabel"></span>
+                          <span class="schedule-item__time" data-field="vuQuy.receptionTime"></span>
+                        </div>
+                        <div class="families-divider" aria-hidden="true"></div>
+                        <div class="schedule-item">
+                          <span class="schedule-item__label" data-field="vuQuy.ceremonyLabel"></span>
+                          <span class="schedule-item__time" data-field="vuQuy.ceremonyTime"></span>
+                        </div>
+                      </div>
+
+                      <div class="venue-block">
+                        <h2 class="venue-name" data-field="vuQuy.venueName"></h2>
+                        <p class="venue-hall" data-field="vuQuy.venueHall"></p>
+                        <p class="venue-address" data-field="vuQuy.venueAddress"></p>
+                        <a
+                          class="venue-map-link"
+                          data-map-link="vuQuy"
+                          href="#"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span data-field="vuQuy.mapLabel"></span>
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 17 17 7" />
+                            <path d="M7 7h10v10" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    id="panel-thanh-hon"
+                    class="ceremony-panel"
+                    role="tabpanel"
+                    aria-labelledby="tab-thanh-hon"
+                    hidden
+                  >
+                    <div class="ceremony-panel__inner">
+                      <div class="date-showcase">
+                        <p class="date-weekday" data-field="thanhHon.dayOfWeek"></p>
+                        <div class="date-columns">
+                          <span class="date-side" data-field="thanhHon.monthLabel"></span>
+                          <span class="date-day" data-field="thanhHon.dayNumber"></span>
+                          <span class="date-side" data-field="thanhHon.year"></span>
+                        </div>
+                        <p class="date-lunar" data-field="thanhHon.lunarDate"></p>
+                      </div>
+
+                      <div class="schedule-row">
+                        <div class="schedule-item">
+                          <span class="schedule-item__label" data-field="thanhHon.receptionLabel"></span>
+                          <span class="schedule-item__time" data-field="thanhHon.receptionTime"></span>
+                        </div>
+                        <div class="families-divider" aria-hidden="true"></div>
+                        <div class="schedule-item">
+                          <span class="schedule-item__label" data-field="thanhHon.ceremonyLabel"></span>
+                          <span class="schedule-item__time" data-field="thanhHon.ceremonyTime"></span>
+                        </div>
+                      </div>
+
+                      <div class="venue-block">
+                        <h2 class="venue-name" data-field="thanhHon.venueName"></h2>
+                        <p class="venue-hall" data-field="thanhHon.venueHall"></p>
+                        <p class="venue-address" data-field="thanhHon.venueAddress"></p>
+                        <a
+                          class="venue-map-link"
+                          data-map-link="thanhHon"
+                          href="#"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span data-field="thanhHon.mapLabel"></span>
+                          <svg
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 17 17 7" />
+                            <path d="M7 7h10v10" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <button
                 id="flip-to-invitation-btn"

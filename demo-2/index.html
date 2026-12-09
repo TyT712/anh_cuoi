@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Demo 2 (3 tờ thiệp) — Thiệp Mời Cưới</title>
+    <meta
+      name="description"
+      content="Phương án 2: Bộ 3 tờ thiệp rời xếp chồng (Lời mời → Lễ Vu Quy → Lễ Thành Hôn)."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Demo 2 — Thiệp Mời Hôn Lễ (3 tờ thiệp)" />
+    <meta
+      property="og:description"
+      content="Trân trọng kính mời Quý khách chạm mở thiệp xem bộ 3 tờ Lời mời, Lễ Vu Quy và Lễ Thành Hôn."
+    />
+    <meta property="og:image" content="https://anh-cuoi.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://anh-cuoi.vercel.app/demo-2/" />
+    <meta name="theme-color" content="#efe7da" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <button
+      id="audio-toggle"
+      class="audio-toggle"
+      type="button"
+      aria-label="Nhạc nền"
+      aria-pressed="false"
+    >
+      <span class="audio-toggle__bars" aria-hidden="true">
+        <span class="audio-toggle__bar"></span>
+        <span class="audio-toggle__bar"></span>
+        <span class="audio-toggle__bar"></span>
+      </span>
+      <span class="audio-toggle__label" aria-hidden="true">Nhạc</span>
+    </button>
+
+    <main
+      id="stage"
+      class="stage"
+      data-stage="closed"
+      data-layout="stack"
+      data-demo-label="Demo 2 (3 tờ thiệp)"
+    >
+      <section
+        id="envelope-stage"
+        class="envelope-stage"
+        aria-label="Phong bì thiệp mời"
+      >
+        <header class="envelope-header">
+          <p class="envelope-eyebrow" data-field="eyebrow"></p>
+          <p class="envelope-greeting" data-field="envelopeGreeting"></p>
+          <h1 class="envelope-guest-name" data-field="guestName"></h1>
+        </header>
+
+        <div class="envelope-scene">
+          <div class="envelope">
+            <div class="envelope__cavity" aria-hidden="true"></div>
+
+            <div class="envelope__letter" aria-hidden="true">
+              <span class="envelope__letter-eyebrow" data-field="eyebrow"></span>
+              <span class="envelope__letter-couple" data-field="coupleShortLine"></span>
+            </div>
+
+            <div class="envelope__pocket" aria-hidden="true">
+              <div class="envelope__pocket-left"></div>
+              <div class="envelope__pocket-right"></div>
+              <div class="envelope__pocket-bottom"></div>
+            </div>
+
+            <div class="envelope__flap" aria-hidden="true">
+              <div class="envelope__flap-face envelope__flap-face--front"></div>
+              <div class="envelope__flap-face envelope__flap-face--back"></div>
+            </div>
+
+            <button
+              id="wax-seal-btn"
+              class="wax-seal-btn"
+              type="button"
+              aria-label="Mở phong bì thiệp mời"
+            >
+              <span class="wax-seal-btn__disc" aria-hidden="true">
+                <span class="wax-seal-btn__monogram" data-field="monogram"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="envelope-footer">
+          <p class="envelope-hint" data-field="envelopeHint"></p>
+          <p class="envelope-date" data-field="envelopeSummaryDate"></p>
+        </footer>
+      </section>
+
+      <!-- Màn 2 (Phương án 2): Bộ 3 tờ thiệp giấy rời xếp chồng -->
+      <section
+        id="card-stage"
+        class="card-stage card-stage--stack"
+        aria-label="Bộ 3 tờ thiệp mời"
+        aria-hidden="true"
+        inert
+      >
+        <div id="card-stack" class="card-stack">
+          <!-- Tờ 1: Lời mời chính -->
+          <article
+            id="sheet-invitation"
+            class="card-face card-sheet"
+            data-position="active"
+            tabindex="-1"
+            aria-label="Tờ 1: Lời mời"
+          >
+            <p class="card-eyebrow" data-field="eyebrow"></p>
+
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="ornament-divider__diamond"></span>
+            </div>
+
+            <div class="families-grid">
+              <div class="family-block">
+                <p class="family-block__label" data-field="groomSideLabel"></p>
+                <p class="family-block__name" data-field="groomFather"></p>
+                <p class="family-block__name" data-field="groomMother"></p>
+              </div>
+
+              <div class="families-divider" aria-hidden="true"></div>
+
+              <div class="family-block">
+                <p class="family-block__label" data-field="brideSideLabel"></p>
+                <p class="family-block__name" data-field="brideFather"></p>
+                <p class="family-block__name" data-field="brideMother"></p>
+              </div>
+            </div>
+
+            <div class="invitation-block">
+              <p class="invitation-greeting" data-field="cardGreeting"></p>
+              <p class="card-guest-name" data-field="guestName"></p>
+              <p class="invitation-body" data-field="invitationBody"></p>
+            </div>
+
+            <div class="couple-block">
+              <p class="couple-name" data-field="groomShortName"></p>
+              <span class="couple-ampersand" aria-hidden="true">&amp;</span>
+              <p class="couple-name" data-field="brideShortName"></p>
+            </div>
+
+            <p class="card-summary-date" data-field="cardSummaryDate"></p>
+          </article>
+
+          <!-- Tờ 2: Lễ Vu Quy -->
+          <article
+            id="sheet-vu-quy"
+            class="card-face card-sheet"
+            data-position="next"
+            tabindex="-1"
+            aria-label="Tờ 2: Lễ Vu Quy"
+            aria-hidden="true"
+            inert
+          >
+            <p class="card-eyebrow" data-field="vuQuy.title"></p>
+
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="ornament-divider__diamond"></span>
+            </div>
+
+            <div class="date-showcase">
+              <p class="date-weekday" data-field="vuQuy.dayOfWeek"></p>
+              <div class="date-columns">
+                <span class="date-side" data-field="vuQuy.monthLabel"></span>
+                <span class="date-day" data-field="vuQuy.dayNumber"></span>
+                <span class="date-side" data-field="vuQuy.year"></span>
+              </div>
+              <p class="date-lunar" data-field="vuQuy.lunarDate"></p>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-item">
+                <span class="schedule-item__label" data-field="vuQuy.receptionLabel"></span>
+                <span class="schedule-item__time" data-field="vuQuy.receptionTime"></span>
+              </div>
+              <div class="families-divider" aria-hidden="true"></div>
+              <div class="schedule-item">
+                <span class="schedule-item__label" data-field="vuQuy.ceremonyLabel"></span>
+                <span class="schedule-item__time" data-field="vuQuy.ceremonyTime"></span>
+              </div>
+            </div>
+
+            <div class="venue-block">
+              <h2 class="venue-name" data-field="vuQuy.venueName"></h2>
+              <p class="venue-hall" data-field="vuQuy.venueHall"></p>
+              <p class="venue-address" data-field="vuQuy.venueAddress"></p>
+              <a
+                class="venue-map-link"
+                data-map-link="vuQuy"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-field="vuQuy.mapLabel"></span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="sheet-badge" data-field="coupleShortLine"></p>
+          </article>
+
+          <!-- Tờ 3: Lễ Thành Hôn -->
+          <article
+            id="sheet-thanh-hon"
+            class="card-face card-sheet"
+            data-position="behind"
+            tabindex="-1"
+            aria-label="Tờ 3: Lễ Thành Hôn"
+            aria-hidden="true"
+            inert
+          >
+            <p class="card-eyebrow" data-field="thanhHon.title"></p>
+
+            <div class="ornament-divider" aria-hidden="true">
+              <span class="ornament-divider__diamond"></span>
+            </div>
+
+            <div class="date-showcase">
+              <p class="date-weekday" data-field="thanhHon.dayOfWeek"></p>
+              <div class="date-columns">
+                <span class="date-side" data-field="thanhHon.monthLabel"></span>
+                <span class="date-day" data-field="thanhHon.dayNumber"></span>
+                <span class="date-side" data-field="thanhHon.year"></span>
+              </div>
+              <p class="date-lunar" data-field="thanhHon.lunarDate"></p>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-item">
+                <span class="schedule-item__label" data-field="thanhHon.receptionLabel"></span>
+                <span class="schedule-item__time" data-field="thanhHon.receptionTime"></span>
+              </div>
+              <div class="families-divider" aria-hidden="true"></div>
+              <div class="schedule-item">
+                <span class="schedule-item__label" data-field="thanhHon.ceremonyLabel"></span>
+                <span class="schedule-item__time" data-field="thanhHon.ceremonyTime"></span>
+              </div>
+            </div>
+
+            <div class="venue-block">
+              <h2 class="venue-name" data-field="thanhHon.venueName"></h2>
+              <p class="venue-hall" data-field="thanhHon.venueHall"></p>
+              <p class="venue-address" data-field="thanhHon.venueAddress"></p>
+              <a
+                class="venue-map-link"
+                data-map-link="thanhHon"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span data-field="thanhHon.mapLabel"></span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="closing-note" data-field="closingNote"></p>
+          </article>
+        </div>
+
+        <nav class="stack-nav" aria-label="Chuyển tờ thiệp">
+          <button
+            id="stack-prev-btn"
+            class="stack-arrow-btn"
+            type="button"
+            aria-label="Tờ trước"
+            disabled
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="stack-steps">
+            <button
+              id="step-invitation-btn"
+              class="stack-step-btn"
+              type="button"
+              aria-current="step"
+              data-field="sheetInvitation"
+            ></button>
+            <button
+              id="step-vu-quy-btn"
+              class="stack-step-btn"
+              type="button"
+              aria-current="false"
+              data-field="sheetVuQuy"
+            ></button>
+            <button
+              id="step-thanh-hon-btn"
+              class="stack-step-btn"
+              type="button"
+              aria-current="false"
+              data-field="sheetThanhHon"
+            ></button>
+          </div>
+
+          <button
+            id="stack-next-btn"
+            class="stack-arrow-btn"
+            type="button"
+            aria-label="Tờ tiếp theo"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </nav>
+
+        <p id="stack-counter" class="stack-counter" aria-live="polite">1 / 3</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
